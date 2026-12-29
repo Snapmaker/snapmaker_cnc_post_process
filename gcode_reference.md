@@ -28,11 +28,31 @@ A command like `G1 F1000` sets the feedrate for all subsequent moves.
 Usage:
 
 ```
-M3 [P<percentage>]  | 50< percentage <=100
-   M3 P100 indicate that spindle work at 12000 RPM 
+M3 P<percentage>
 ```
 
+The percentage refers to the maximum speed of the CNC module:
+
+| Module | Speed range | Percentage | `M3 P100` |
+| --- | --- | --- | --- |
+| 50W (Snapmaker 2.0) | 6000 to 12000 RPM | 50 to 100 | 12000 RPM |
+| 200W (Snapmaker 2.0, Artisan) | 8000 to 18000 RPM | 45 to 100 | 18000 RPM |
+
+Always write the percentage. Without it, the Artisan ignores the command.
+
 Wait for moves to complete, then set the spindle speed
+
+
+### G4
+
+Usage:
+
+```
+G4 S<seconds>
+G4 P<milliseconds>
+```
+
+Wait for moves to complete, then pause.
 
 
 ### M5 
